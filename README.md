@@ -116,6 +116,17 @@ Abrir [http://localhost:3000](http://localhost:3000).
 | Comando | Descrição |
 | --- | --- |
 | `npm run dev` | Inicia o servidor de desenvolvimento Next.js |
-| `npm run build` | Gera a build de produção optimizada e valida TypeScript |
+| `npm run build` | Gera a build estática (`out/`) optimizada para produção e valida TypeScript |
 | `npm run start` | Executa a build de produção |
 | `npm run lint` | Executa a verificação ESLint (`next lint`) |
+
+---
+
+## Publicação no GitHub Pages
+
+O projecto está configurado para exportação estática (`output: "export"` em `next.config.ts`) e publicação automática via **GitHub Actions** (`.github/workflows/deploy.yml`).
+
+1. No repositório do GitHub, aceda a **Settings → Pages**.
+2. Em **Build and deployment → Source**, seleccione **GitHub Actions**.
+3. Faça `push` para a branch `main` (ou execute o workflow manualmente em **Actions → Deploy to GitHub Pages**).
+4. O workflow detecta automaticamente o `base_path` do repositório (`/Unitel-Inteligence`) através de `actions/configure-pages@v5`, gera a pasta `out/` e publica o site.
